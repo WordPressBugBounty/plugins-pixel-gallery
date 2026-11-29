@@ -3,7 +3,7 @@
  * Plugin Name: Pixel Gallery
  * Plugin URI: https://pixelgallery.pro/
  * Description: The all-new <a href="https://pixelgallery.pro/">Pixel Gallery</a> brings incredibly advanced, and super-flexible widgets, and A to Z essential addons to the Elementor page builder for WordPress. Explore expertly-coded widgets with first-class support by experts.
- * Version: 2.3.2
+ * Version: 2.3.4
  * Author: BdThemes
  * Author URI: https://bdthemes.com/
  * Text Domain: pixel-gallery
@@ -26,7 +26,7 @@ if ( is_admin() ) {
 }
 
 // Some pre defined value for easy use
-define( 'BDTPG_VER', '2.3.2' );
+define( 'BDTPG_VER', '2.3.4' );
 define( 'BDTPG_TPL_DB_VER', '1.0.0' );
 define( 'BDTPG__FILE__', __FILE__ );
 
@@ -82,6 +82,9 @@ if ( ! function_exists( '_is_pg_pro_activated' ) ) {
 
 // Helper function here
 require_once ( dirname( __FILE__ ) . '/includes/helper.php' );
+
+// Guards for widget-controlled URLs and query sources.
+require_once ( dirname( __FILE__ ) . '/includes/security-helpers.php' );
 
 if ( ! pixel_gallery_is_pro_activated() ) {
 	require_once BDTPG_INC_PATH . 'class-pro-widget-map.php';

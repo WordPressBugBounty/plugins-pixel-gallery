@@ -5,7 +5,7 @@ Tags:  gallery, responsive gallery, image gallery, video gallery, gallery plugin
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.3.2
+Stable tag: 2.3.4
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Elementor requires at least: 4.0.0
@@ -268,6 +268,20 @@ iframe.
 * Service provided by Vimeo — Terms of Service: https://vimeo.com/terms — Privacy Policy: https://vimeo.com/privacy
 * Service provided by YouTube (Google) — Terms of Service: https://www.youtube.com/t/terms — Privacy Policy: https://policies.google.com/privacy
 
+= 4. BdThemes newsletter =
+
+Used to subscribe an administrator to the BdThemes newsletter (product news,
+tips and security notices) from the setup wizard's welcome screen.
+
+* Endpoint: `https://marketing.sigmative.com`
+* What is sent: the email address entered on the welcome screen and the first
+  and last name from that administrator's WordPress profile. No visitor data is
+  sent.
+* When: only if an administrator ticks the newsletter checkbox on the setup
+  wizard's welcome screen (it is unticked by default) and then clicks "Get
+  Started". Nothing is sent when the box is left unticked.
+* Service provided by BdThemes — Terms of Service: https://bdthemes.com/terms-conditions/ — Privacy Policy: https://bdthemes.com/privacy-policy/
+
 The admin UI and the Elementor panel also link out to `https://bdthemes.com/`,
 `https://pixelgallery.pro/`, `https://store.bdthemes.com/`,
 `https://account.bdthemes.com/`, `https://feedback.bdthemes.com/`,
@@ -329,6 +343,14 @@ https://youtu.be/f70l2qE7W7o
 
 
 == Changelog ==
+
+= 2.3.4 [29th November 2026] =
+
+* Added: Optional BdThemes newsletter sign-up on the setup wizard's welcome screen (unticked by default)
+
+= 2.3.3 [29th November 2026] =
+
+* Updated: Admin offer banner now shows the BdThemes Combo Bundle deal
 
 = 2.3.2 [19th November 2026] =
 
