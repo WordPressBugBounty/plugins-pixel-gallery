@@ -105,10 +105,43 @@ if ( ! function_exists( 'pixel_gallery_escape_shortcode_brackets' ) ) {
 	 * Call it last, on text that is already escaped: wp_kses_post() decodes character
 	 * references inside attribute values, and esc_url() would mangle the ampersand.
 	 *
+	 * The references are hexadecimal on purpose. Every do_shortcode() pass ends by
+	 * turning &#91; and &#93; back into brackets, and Elementor's element cache
+	 * renders widgets inside such a pass, so decimal ones would run in the next.
+	 * For the same reason brackets that arrive already written as references are
+	 * converted too: decimal or hexadecimal, zero-padded, in either case, or without
+	 * the semicolon (kses adds it).
+	 *
 	 * @param string $text Escaped text or attribute value.
 	 * @return string
 	 */
 	function pixel_gallery_escape_shortcode_brackets( $text ) {
-		return str_replace( [ '[', ']' ], [ '&#91;', '&#93;' ], (string) $text );
+		return (string) preg_replace(
+			[
+				'/\[|&#(?:0*+91(?![0-9])|[xX]0*+5[bB](?![0-9a-fA-F]));?/',
+				'/\]|&#(?:0*+93(?![0-9])|[xX]0*+5[dD](?![0-9a-fA-F]));?/',
+			],
+			[ '&#x5B;', '&#x5D;' ],
+			(string) $text
+		);
+	}
+}
+
+if ( ! function_exists( 'pixel_gallery_escape_url_shortcode_brackets' ) ) {
+	/**
+	 * Percent-encode the square brackets in a URL that is printed into widget output.
+	 *
+	 * Pagination links come from get_pagenum_link(), which keeps every query key of the
+	 * current request. esc_url() normally encodes [ and ] after the host, but not when
+	 * the query repeats the site address, so a visitor could put a working shortcode
+	 * into the link. %5B and %5D mean the same to PHP and to the browser.
+	 *
+	 * Call it before esc_url(), so esc_url() stays the last escaping step.
+	 *
+	 * @param string $url URL.
+	 * @return string
+	 */
+	function pixel_gallery_escape_url_shortcode_brackets( $url ) {
+		return str_replace( [ '&#x5B;', '&#x5D;' ], [ '%5B', '%5D' ], pixel_gallery_escape_shortcode_brackets( $url ) );
 	}
 }
